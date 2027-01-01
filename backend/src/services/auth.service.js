@@ -63,7 +63,7 @@ export const registerUser = async (username, email, password) => {
     };
 };
 
-export const loginUser = async (email, password) => {
+export const loginUser = async (email, password, rememberMe = false) => {
     email = email.trim().toLowerCase();
 
     let [users] = await pool.execute("select id, username, email, password_hash from users where email = ?",[email]);
@@ -85,7 +85,9 @@ export const loginUser = async (email, password) => {
         };
     }
 
-    let token = jwt.sign({ id: user.id }, process.env.JWT_SECRET, { expiresIn: process.env.JWT_EXPIRES_IN });
+    const expiresIn = rememberMe ? "30d" : "24h";
+
+    const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET, { expiresIn });
 
     return {
         success: true,

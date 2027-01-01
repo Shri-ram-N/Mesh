@@ -29,20 +29,24 @@ export const register = async (req, res) => {
 
 export const login = async (req, res) => {
     try {
-        const { email, password } = req.body;
-
-        const result = await loginUser(email, password);
+        const { email, password, rememberMe } = req.body;
+        const result = await loginUser(email, password, rememberMe === true);
 
         if (!result.success) {
             return res.status(400).json(result);
         }
 
-        res.cookie("mesh_token", result.token, {
+        const cookieOptions = {
             httpOnly: true,
             secure: process.env.NODE_ENV === "production",
-            sameSite: "lax",
-            maxAge: 24 * 60 * 60 * 1000
-        });
+            sameSite: "lax"
+        };
+
+        if (rememberMe === true) {
+            cookieOptions.maxAge = 30 * 24 * 60 * 60 * 1000;
+        }
+
+        res.cookie("mesh_token", result.token, cookieOptions);
 
         const { token, ...response } = result;
 

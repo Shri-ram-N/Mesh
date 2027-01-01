@@ -1,184 +1,283 @@
-*{
+* {
     padding: 0;
     margin: 0;
     box-sizing: border-box;
 }
-body{
-    background-color: #111318;
-    font-family: "Inter", sans-serif;
+
+body {
+    min-height: 100vh;
+    background-color: var(--surface);
+    font-family: var(--font-family);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px 16px;
 }
-.container{
-    margin: 0 auto;
-    margin-top: 70px;
-    margin-bottom: 50px;
-    width: 440px;
-    height: 675px;
-    padding: 32px;
-    border: 1px solid #303541;
-    border-radius: 12px;
-    background-color: #1B1E27;
-}
-.top{
-    height: 118px;
+
+.container {
     width: 100%;
-    margin-bottom: 24px;
+    max-width: 440px;
+    padding: 32px;
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-lg);
+    background-color: var(--surface-container);
+    box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.5);
+}
+
+.top {
+    width: 100%;
+    margin-bottom: 28px;
     text-align: center;
 }
-.top div{
+
+.top div {
     height: 44px;
     width: 44px;
-    margin: 0 auto;
-    background-color: #5865f226;
-    margin-bottom: 16px;
-    border: 1px solid #5865f24d;
-    border-radius: 10px;
+    margin: 0 auto 16px;
+    background-color: var(--primary-container);
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-md);
     display: flex;
     align-items: center;
     justify-content: center;
 }
-.top h1{
-    color: white;
+
+.top h1 {
+    color: var(--on-surface);
     font-size: 24px;
-    height: 32px;
     font-weight: 600;
+    line-height: 32px;
+    letter-spacing: -0.4px;
 }
-.top p{
-    color: #A1A1AA;
+
+.top p {
+    color: var(--on-surface-variant);
     font-size: 14px;
-    height: 20px;
-    margin-top: 6px;
-    font-weight: 400;
+    line-height: 20px;
+    margin-top: 4px;
 }
-form{
-    height: 244px;
+
+form {
     width: 100%;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    gap: 12px;
 }
-form div{
-    height: 66px;
+
+form > .email,
+form > .pass {
     width: 100%;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
 }
-form label{
+
+form label {
+    color: var(--on-surface);
     font-size: 13px;
-    height: 18px;
-    width: 100%;
-    color: white;
+    font-weight: 500;
+    line-height: 18px;
+    margin-bottom: 6px;
 }
-form input{
+
+form input[type="email"],
+form input[type="password"] {
     width: 100%;
     height: 42px;
-    background-color: #292D38;
-    border: 1px solid #303541;
-    border-radius: 8px;
+    flex-shrink: 0;
+    background-color: var(--surface-container-high);
+    border: 1px solid var(--outline);
+    border-radius: var(--radius);
     padding: 10px 14px;
     outline: none;
-    color: white;
+    color: var(--on-surface);
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color var(--transition);
 }
-form input:focus-visible{
-    outline: 1px solid #5865F2;
+
+form input:focus {
+    border-color: var(--primary);
 }
-form .remember{
-    height: 20px;
+
+form input:-webkit-autofill,
+form input:-webkit-autofill:hover,
+form input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--on-surface);
+    -webkit-box-shadow: 0 0 0 1000px var(--surface-container-high) inset;
+    transition: background-color 9999s ease-in-out 0s;
+    caret-color: var(--on-surface);
+}
+
+form .remember {
+    width: 100%;
+    display: flex;
     flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 2px;
 }
-form .remember input{
-    height: 16px;
-    width: 16px;
-    background-color: transparent;
-    accent-color: #5865F2;
-    border: 1px solid #303541;
+
+.remember .check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.remember .check input {
+    width: 15px;
+    height: 15px;
+    accent-color: var(--primary);
     cursor: pointer;
 }
-.remember .check{
-    height: 100%;
-    width: 115px;
-    flex-direction: row;
-    align-items: center;
-}
-.remember label{
-    width: 90px;
-}
-form button{
-    width: 100%;
-    height: 40px;
-    background-color: #5865F2;
-    color: white;
-    font-size: 14px;
-    margin-top: 4px;
-    border: none;
-    border-radius: 8px;
-}
-form button:hover{
-    background-color: #4752c4;
-}
-.or{
-    width: 100%;
-    height: 16px;
-    display: flex;
-    align-items: center;
-    margin: 24px 0px;
-}
-.or .line{
-    border-top: 1px solid #303541;
-    width: 114px;
-}
-.or p{
+
+.remember .check label {
+    margin: 0;
+    color: var(--on-surface-variant);
     font-size: 12px;
-    color: #A1A1AA;
-    font-weight: 500;
-    padding: 0px 12px;
+    cursor: pointer;
 }
-.buttons{
+
+.remember a {
+    color: var(--on-surface-variant);
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.remember a:hover {
+    color: var(--on-surface);
+}
+
+.form-message {
+    display: block;
     width: 100%;
-    height: 94px;
-    display: flex;
-    justify-content: space-between;
-    flex-direction: column;
+    height: 20px;
+    min-height: 20px;
+    overflow: hidden;
+    margin: 0;
+    font-size: 12px;
+    line-height: 20px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
 }
-.buttons button{
+
+.form-message.error-message {
+    color: var(--error);
+}
+
+.form-message.success-message {
+    color: var(--success);
+}
+
+form button {
+    width: 100%;
+    height: 42px;
+    flex-shrink: 0;
+    background-color: var(--primary);
+    color: var(--on-primary);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background-color var(--transition), opacity var(--transition);
+}
+
+form button:hover {
+    background-color: var(--primary-hover);
+}
+
+form button:active {
+    background-color: var(--primary-active);
+}
+
+form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.or {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    margin: 24px 0;
+}
+
+.or .line {
+    flex: 1;
+    border-top: 1px solid var(--outline);
+}
+
+.or p {
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--on-surface-variant);
+    font-weight: 500;
+    padding: 0 12px;
+    white-space: nowrap;
+}
+
+.buttons {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.buttons button {
     width: 100%;
     height: 42px;
     padding: 10px 16px;
+    font-family: inherit;
     font-size: 14px;
-    border: 1px solid #303541;
+    font-weight: 500;
+    border: 1px solid var(--outline);
     display: flex;
     gap: 10px;
     justify-content: center;
     align-items: center;
-    color: white;
-    background-color: #292d38;
-    border-radius: 8px;
+    color: var(--on-surface);
+    background-color: var(--surface-container-high);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background-color var(--transition), border-color var(--transition);
 }
-.buttons button:hover{
-    background-color: #232732;
-    border-color: #424857;
+
+.buttons button:hover {
+    background-color: var(--surface-hover);
+    border-color: var(--outline-hover);
 }
-.google img{
+
+.google img {
     height: 18px;
     width: 18px;
 }
-.zoho img{
+
+.zoho img {
     height: 14px;
     width: 36px;
 }
-.bottom{
-    height: 39px;
+
+.bottom {
     width: 100%;
     margin-top: 24px;
     padding-top: 20px;
-    border-top: 1px solid #303541;
+    border-top: 1px solid var(--outline);
     font-size: 13px;
-    color: #A1A1AA;
+    line-height: 18px;
+    color: var(--on-surface-variant);
     text-align: center;
 }
-a{
-    color: white;
+
+a {
+    color: var(--on-surface);
     margin-left: 4px;
-    font-size: 13px;
     text-decoration: none;
+    transition: color var(--transition);
+}
+
+a:hover {
+    color: var(--on-primary-container);
+    text-decoration: underline;
 }

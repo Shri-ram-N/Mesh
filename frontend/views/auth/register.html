@@ -4,8 +4,10 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Create Account</title>
+        <link rel="stylesheet" href="/css/variables.css">
         <link rel="stylesheet" href="/css/registerstyle.css">
         <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+        <script src="/js/register.js" defer></script>
     </head>
     <body>
         <div class="container">
@@ -23,40 +25,53 @@
                 <h1>Create your account</h1>
                 <p>Your conversations start here.</p>
             </div>
-            <form action="">
+
+            <form id="registerForm">
                 <div class="username">
                     <label for="user">Username</label>
-                    <input type="text" id="user" name="user">
-                    <p class="error"></p>
+                    <input type="text" id="user" name="username" autocomplete="username" required>
                 </div>
+
                 <div class="email">
                     <label for="email">Email address</label>
-                    <input type="email" id="email" name="email">
-                    <p class="error"></p>
+                    <input type="email" id="email" name="email" autocomplete="email" required>
                 </div>
+
                 <div class="pass">
                     <label for="pass">Password</label>
-                    <input type="password" id="pass" name="pass">
-                    <p class="error"></p>
+                    <input type="password" id="pass" name="password" autocomplete="new-password" required>
                 </div>
+
                 <div class="confirm">
                     <label for="confirm">Confirm password</label>
-                    <input type="password" id="confirm" name="confirm">
-                    <p class="error"></p>
+                    <input type="password" id="confirm" name="confirmPassword" autocomplete="new-password" required>
                 </div>
+
+                <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+
                 <button class="submit" type="submit">Create Account</button>
             </form>
+
             <div class="or">
                 <div class="line"></div>
                 <p>OR SIGN UP WITH</p>
                 <div class="line"></div>
             </div>
+
             <div class="buttons">
-                <button class="google" type="button"><img src="/assets/google.png" alt="google"> Continue with Google</button>
-                <button class="zoho" type="button"><img src="/assets/zoho.png" alt="zoho"> Continue with Zoho</button>
+                <button class="google" id="googleSignup" type="button">
+                    <img src="/assets/google.png" alt="Google">
+                    Continue with Google
+                </button>
+
+                <button class="zoho" id="zohoSignup" type="button">
+                    <img src="/assets/zoho.png" alt="Zoho">
+                    Continue with Zoho
+                </button>
             </div>
+
             <div class="bottom">
-                <p class="link">Already have an account? <a href="./login.html">Sign in</a></p>
+                <p class="link">Already have an account? <a href="/login">Sign in</a></p>
             </div>
         </div>
     </body>
