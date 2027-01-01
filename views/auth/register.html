@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Create Account</title>
+        <link rel="stylesheet" href="../../public/css/registerstyle.css">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        <div class="container">
+            <div class="top">
+                <div class="w-11 h-11 rounded-md bg-primary/15 border border-primary/30 flex items-center justify-center mb-4" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 7.5L12 4L19 7.5V16.5L12 20L5 16.5V7.5Z" stroke="#5865F2" stroke-width="1.75" stroke-linejoin="round"></path>
+                        <path d="M5 7.5L12 12M19 7.5L12 12M12 12V20" stroke="#5865F2" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <circle cx="12" cy="12" r="2" fill="#FFFFFF"></circle>
+                        <circle cx="12" cy="4" r="1.5" fill="#5865F2"></circle>
+                        <circle cx="5" cy="16.5" r="1.5" fill="#5865F2"></circle>
+                        <circle cx="19" cy="16.5" r="1.5" fill="#5865F2"></circle>
+                    </svg>
+                </div>
+                <h1>Create your account</h1>
+                <p>Your conversations start here.</p>
+            </div>
+            <form action="">
+                <div class="username">
+                    <label for="user">Username</label>
+                    <input type="text" id="user" name="user">
+                    <p class="error"></p>
+                </div>
+                <div class="email">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" name="email">
+                    <p class="error"></p>
+                </div>
+                <div class="pass">
+                    <label for="pass">Password</label>
+                    <input type="password" id="pass" name="pass">
+                    <p class="error"></p>
+                </div>
+                <div class="confirm">
+                    <label for="confirm">Confirm password</label>
+                    <input type="password" id="confirm" name="confirm">
+                    <p class="error"></p>
+                </div>
+                <button class="submit" type="submit">Create Account</button>
+            </form>
+            <div class="or">
+                <div class="line"></div>
+                <p>OR SIGN UP WITH</p>
+                <div class="line"></div>
+            </div>
+            <div class="buttons">
+                <button class="google" type="button"><img src="../../public/assets/google.png" alt="google"> Continue with Google</button>
+                <button class="zoho" type="button"><img src="../../public/assets/zoho.png" alt="zoho"> Continue with Zoho</button>
+            </div>
+            <div class="bottom">
+                <p class="link">Already have an account? <a href="./login.html">Sign in</a></p>
+            </div>
+        </div>
+    </body>
+</html>
