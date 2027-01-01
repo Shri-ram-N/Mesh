@@ -4,7 +4,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Create Account</title>
-        <link rel="stylesheet" href="../../public/css/loginstyle.css">
+        <link rel="stylesheet" href="/css/registerstyle.css">
         <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
     </head>
     <body>
@@ -20,10 +20,15 @@
                         <circle cx="19" cy="16.5" r="1.5" fill="#5865F2"></circle>
                     </svg>
                 </div>
-                <h1>Welcom back</h1>
-                <p>Connect with your people.</p>
+                <h1>Create your account</h1>
+                <p>Your conversations start here.</p>
             </div>
             <form action="">
+                <div class="username">
+                    <label for="user">Username</label>
+                    <input type="text" id="user" name="user">
+                    <p class="error"></p>
+                </div>
                 <div class="email">
                     <label for="email">Email address</label>
                     <input type="email" id="email" name="email">
@@ -34,26 +39,24 @@
                     <input type="password" id="pass" name="pass">
                     <p class="error"></p>
                 </div>
-                <div class="remember">
-                    <div class="check">
-                        <input type="checkbox" id="check" name="check">
-                        <label for="check">Remember me</label>
-                    </div>
-                    <a href="#">Forget password?</a>
+                <div class="confirm">
+                    <label for="confirm">Confirm password</label>
+                    <input type="password" id="confirm" name="confirm">
+                    <p class="error"></p>
                 </div>
-                <button class="submit" type="submit">Sign In</button>
+                <button class="submit" type="submit">Create Account</button>
             </form>
             <div class="or">
                 <div class="line"></div>
-                <p>OR CONTINUE WITH</p>
+                <p>OR SIGN UP WITH</p>
                 <div class="line"></div>
             </div>
             <div class="buttons">
-                <button class="google" type="button"><img src="../../public/assets/google.png" alt="google"> Continue with Google</button>
-                <button class="zoho" type="button"><img src="../../public/assets/zoho.png" alt="zoho"> Continue with Zoho</button>
+                <button class="google" type="button"><img src="/assets/google.png" alt="google"> Continue with Google</button>
+                <button class="zoho" type="button"><img src="/assets/zoho.png" alt="zoho"> Continue with Zoho</button>
             </div>
             <div class="bottom">
-                <p class="link">Don't have an account? <a href="./register.html">Create account</a></p>
+                <p class="link">Already have an account? <a href="./login.html">Sign in</a></p>
             </div>
         </div>
     </body>
